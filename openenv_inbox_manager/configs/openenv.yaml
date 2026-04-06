@@ -1,0 +1,15 @@
+name: ai_inbox_manager
+version: 1.0
+entrypoint: env.environment:InboxEnv
+environment_vars:
+  - API_BASE_URL
+  - MODEL_NAME
+  - HF_TOKEN
+tasks:
+  - id: classify_emails
+    grader: lambda r: r.score  # 0.0-1.0 range
+  - id: prioritize_inbox
+    grader: lambda r: r.score
+  - id: summarize_threads
+    grader: lambda r: r.score
+  - workflow
